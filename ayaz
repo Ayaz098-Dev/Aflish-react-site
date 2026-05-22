@@ -1,0 +1,595 @@
+import {
+  ArrowRight,
+  BadgeCheck,
+  BookOpen,
+  BriefcaseBusiness,
+  Building2,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Facebook,
+  FileBadge,
+  FileCheck2,
+  Globe2,
+  GraduationCap,
+  HandHeart,
+  HeartPulse,
+  IdCard,
+  Instagram,
+  Landmark,
+  Leaf,
+  LogIn,
+  Mail,
+  MapPin,
+  Menu,
+  Phone,
+  ShieldCheck,
+  TreePine,
+  UserPlus,
+  UserRound,
+  Users,
+  UsersRound,
+  X,
+  Youtube,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+
+const brand = {
+  name: "AFLISH Group of Companies",
+  logo: "/images/aflish/logo.png",
+  email: "aflishgroup@gmail.com",
+  phone: "+91 94702 91110",
+  address: "Patna Bihar",
+};
+
+const navItems = [
+  "Home",
+  "About Us",
+  "Mission & Vision",
+  "Our Management Body",
+  "Our Team",
+  "Achievements",
+  "Certifications",
+  "Yojnaye",
+  "Press Release",
+  "Our Gallery",
+  "Contact Us",
+];
+
+const socials = [
+  { label: "Facebook", icon: Facebook },
+  { label: "Instagram", icon: Instagram },
+  { label: "Youtube", icon: Youtube },
+];
+
+const slides = [
+  {
+    eyebrow: "Welcome To",
+    title: "AFLISH Group of Companies",
+    copy:
+      "Welcome to AFLISH Group of Companies - a compassionate community committed to building a better tomorrow. Join us as we work hand in hand to empower youth, uplift women, develop rural areas, protect the environment, and ensure education and healthcare reach every corner.",
+    image: "/images/aflish/slide-community.jpg",
+  },
+  {
+    eyebrow: "",
+    title: "Shaping Future Leaders.",
+    copy:
+      "AFLISH Group of CompaniesAFLISH Group of Companies, we believe young people are the architects of the future. We are dedicated to nurturing their talents, boosting their confidence, and creating platforms where they can grow, lead, and transform society.",
+    image: "/images/aflish/slide-youth.jpg",
+  },
+  {
+    eyebrow: "",
+    title: "Healthy Communities, Stronger Nations.",
+    copy:
+      "When women are empowered, entire communities flourish. We work to create opportunities for women to thrive, become financially independent, and lead change in their families and societies with courage and dignity.",
+    image: "/images/aflish/slide-women.jpg",
+  },
+];
+
+const quickLinks = [
+  { title: "Generate ID Card", icon: IdCard },
+  { title: "Appointment Letter", icon: FileCheck2 },
+  { title: "Generate Certificate", icon: FileBadge },
+  { title: "Donate Us", icon: HandHeart },
+];
+
+const yojnaye = [
+  "आवास योजना",
+  "कन्यादान योजना",
+  "कन्यादान उपहार योजना",
+  "टेन्ट एवं डेकोरेशन योजना",
+  "राधास्वामी संगठन नचिकेता छात्रवृति योजना",
+  'राधास्वामी "अनाज बैंक" योजना',
+  "वाहन योजना",
+];
+
+const goalCards = [
+  { title: "Youth Empowerment", icon: UsersRound },
+  { title: "Women Empowerment", icon: ShieldCheck },
+  { title: "Rural Empowerment", icon: Building2 },
+  { title: "Environmental Help", icon: TreePine },
+  { title: "Education Empowerment", icon: GraduationCap },
+  { title: "Health Empowerment", icon: HeartPulse },
+];
+
+const goalDetails = [
+  ["1. Youth Empowerment Goals", "Create opportunities for young people to build skills, grow in confidence, and become future leaders.", "Provide platforms for youth to participate in social, educational, and entrepreneurial initiatives.", "Support mentorship programs that guide and inspire young minds towards positive life paths."],
+  ["2. Women Empowerment Goals", "Promote self-reliance and financial independence among women through skill-building and enterprise support.", "Conduct self-defense, health, and legal awareness sessions to encourage women's safety and empowerment.", "Encourage and support women's active participation in leadership roles and community development."],
+  ["3. Rural Empowerment Goals", "Foster sustainable livelihood options in rural communities to reduce migration and strengthen village economies.", "Improve access to technology, education, and healthcare in rural areas to ensure balanced development.", "Empower rural populations to lead local initiatives and become self-sufficient."],
+  ["4. Environmental Goals", "Promote tree plantation, green living, and sustainable practices to nurture and protect the environment.", "Lead cleanliness drives, waste management awareness, and plastic-free campaigns across communities.", "Educate society about climate change and inspire eco-friendly lifestyle choices."],
+  ["5. Education Empowerment Goals", "Support children, youth, and adults in gaining access to quality education and continuous learning.", "Promote skill-based and digital learning to prepare individuals for the evolving world.", "Work towards reducing barriers to education, ensuring that learning is a right, not a privilege."],
+  ["6. Health Empowerment Goals", "Facilitate health awareness programs focused on hygiene, nutrition, and preventive care.", "Organise community health camps to improve well-being in underserved areas.", "Promote mental health awareness and provide access to basic health education and resources."],
+];
+
+const management = [
+  ["Mr. Ishhaque Naqvi (Chairman)", "Managing Director - (AFLISH Group of Companies)"],
+  ["Mr. Mohd Kaif", "(Director)"],
+  ["Ms. Nuzhat Naqvi", "(Director)"],
+  ["Mr. Md Danish", "(Delhi-Incharge)"],
+  ["Mr. Mohd Amir", "(Media In-Charge)"],
+  ["Ms. Aqsa", "(Office Assistant)"],
+  ["Mr. Umair Ahmad Shamsi", "District Co-Ordinator (Rampur)"],
+  ["Mr. Mohd Faiz Khan", "District Co-Ordinator (Bareilly)"],
+  ["Ms. Sneha", "Office Management Officer"],
+  ["Mr. Mohd Gulzar", "District Co-Ordinator (Moradabad)"],
+];
+
+const gallery = ["gallery-1.jpg", "gallery-2.jpg", "gallery-3.jpg", "gallery-4.jpg", "gallery-5.jpg", "gallery-6.jpg"];
+
+const donationCauses = [
+  { title: "Help For Education", icon: BookOpen },
+  { title: "Help For Medical Emergency", icon: HeartPulse },
+  { title: "Help For Environment Help", icon: Leaf },
+  { title: "Help For Legal Help", icon: Landmark },
+  { title: "Help For Social Reforms", icon: Users },
+];
+
+function Header() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="site-header">
+      <div className="top-strip">
+        <div className="container top-strip-inner">
+          <div className="social-row">
+            {socials.map(({ label, icon: Icon }) => (
+              <a href="#" aria-label={label} key={label}><Icon size={14} /></a>
+            ))}
+          </div>
+          <div className="ticker">
+            <strong>News & Updates</strong>
+            <span>"Stay Connected and Informed: Empowering Lives, Transforming Communities!"</span>
+          </div>
+          <a className="phone-pill" href="tel:+919470291110"><Phone size={15} />{brand.phone}</a>
+        </div>
+      </div>
+
+      <div className="container brand-row">
+        <a className="brand-mark" href="#home">
+          <img src={brand.logo} alt="Site Logo" />
+          <span>{brand.name}</span>
+        </a>
+        <div className="header-tools">
+          <a className="header-button" href="#"><UserPlus size={16} />Apply For Membership</a>
+          <a className="header-button header-button-dark" href="#"><LogIn size={16} />Login</a>
+          <div className="translate-box"><Globe2 size={16} /><span>Translate This Website</span><select defaultValue="en" aria-label="Translate"><option value="en">English</option><option value="hi">Hindi</option></select></div>
+        </div>
+        <button className="mobile-toggle" type="button" aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+      </div>
+
+      <nav className={`main-nav ${open ? "open" : ""}`}>
+        <div className="container nav-inner">
+          <span className="menu-label">Menu</span>
+          <div className="nav-links">
+            {navItems.map((item) => (
+              <a href={`#${item.toLowerCase().replaceAll(" ", "-").replaceAll("&", "and")}`} key={item} onClick={() => setOpen(false)}>{item}</a>
+            ))}
+            <span className="audit-link">Audit Report <ChevronDown size={14} /><span className="audit-menu"><a href="#">Annual Audit Report</a><a href="#">Work Audit Report</a></span></span>
+          </div>
+          <a className="donate-nav" href="#donation">Donate Us</a>
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+function Hero() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setCurrent((index) => (index + 1) % slides.length), 5200);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const move = (direction) => setCurrent((index) => (index + direction + slides.length) % slides.length);
+  const active = slides[current];
+
+  return (
+    <section className="hero-slider" id="home">
+      {slides.map((slide, index) => <img className={`hero-slide-image ${index === current ? "active" : ""}`} src={slide.image} alt="" key={slide.image} />)}
+      <div className="hero-overlay" />
+      <div className="container hero-content">
+        <p>{active.eyebrow || `Slide ${current + 1}`}</p>
+        <h1>{active.title}</h1>
+        <span>{active.copy}</span>
+      </div>
+      <button className="slider-arrow slider-prev" type="button" aria-label="Previous slide" onClick={() => move(-1)}><ChevronLeft size={28} /></button>
+      <button className="slider-arrow slider-next" type="button" aria-label="Next slide" onClick={() => move(1)}><ChevronRight size={28} /></button>
+      <div className="slider-dots">{slides.map((slide, index) => <button className={index === current ? "active" : ""} type="button" aria-label={`Go to slide ${index + 1}`} onClick={() => setCurrent(index)} key={slide.title} />)}</div>
+    </section>
+  );
+}
+
+function SectionTitle({ children }) {
+  return <h2 className="section-title">{children}</h2>;
+}
+
+function QuickLinks() {
+  return (
+    <section className="quick-section">
+      <div className="container">
+        <SectionTitle>Quick Links</SectionTitle>
+        <div className="quick-grid">
+          {quickLinks.map(({ title, icon: Icon }) => <a className="quick-card" href={title === "Donate Us" ? "#donation" : "#"} key={title}><Icon size={46} strokeWidth={1.7} /><h3>{title}</h3></a>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section className="about-section" id="about-us">
+      <div className="container about-layout">
+        <div className="about-logo"><img src={brand.logo} alt="Site Logo" /></div>
+        <div className="about-copy">
+          <h2>AFLISH Group of Companies</h2>
+          <p>AFLISH Group of Companies is a dynamic, people-centric initiative dedicated to building a more empowered, inclusive, and sustainable society. Guided by the timeless principles of service, compassion, and selfless contribution, we work across diverse sectors to uplift the lives of individuals and communities.</p>
+          <p>Our mission is to create real, measurable change by focusing on Youth Empowerment, Women Empowerment, Rural Development, Environmental Protection, Educational Growth, and Health Advancement.</p>
+          <p>At AFLISH Group of Companies, we don't just talk about transformation - we live it. Through our projects, workshops, awareness drives, and community programs, we aim to ignite leadership, self-reliance, and social responsibility among people.</p>
+          <a className="red-button" href="#about-us">Know More About Us <ArrowRight size={17} /></a>
+        </div>
+        <aside className="yojnaye-panel" id="yojnaye">
+          <h3>Yojnaye</h3>
+          <ul>{yojnaye.map((item) => <li key={item}><CheckCircle2 size={16} /><a href="#yojnaye">{item}</a></li>)}</ul>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+function Goals() {
+  return (
+    <section className="goals-section" id="mission-and-vision">
+      <div className="container">
+        <SectionTitle>Goals Of <span>AFLISH Group of Companies</span></SectionTitle>
+        <div className="goal-grid">{goalCards.map(({ title, icon: Icon }) => <article className="goal-card" key={title}><Icon size={52} strokeWidth={1.6} /><h3>{title}</h3></article>)}</div>
+        <div className="goal-detail-panel">
+          <h3>Goals of AFLISH Group of Companies</h3>
+          <div className="goal-details">
+            {goalDetails.map(([title, ...points]) => <article key={title}><h4>{title}</h4><ul>{points.map((point) => <li key={point}>{point}</li>)}</ul></article>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PersonGrid({ id, title, people, button }) {
+  return (
+    <section className={id === "our-team" ? "team-section" : "management-section"} id={id}>
+      <div className="container">
+        <SectionTitle>{title}</SectionTitle>
+        <div className={id === "our-team" ? "team-grid" : "management-grid"}>
+          {people.map(([name, role], index) => (
+            <article className="person-card" key={`${name}-${index}`}>
+              <div className="person-avatar"><UserRound size={38} /></div>
+              <h3>{name}</h3>
+              <p>{role}</p>
+              <span>{brand.name}</span>
+            </article>
+          ))}
+        </div>
+        <a className="outline-button" href={`#${id}`}>{button}</a>
+      </div>
+    </section>
+  );
+}
+
+function Gallery() {
+  return (
+    <section className="gallery-section" id="our-gallery">
+      <div className="container">
+        <SectionTitle>Our <span>Gallery</span></SectionTitle>
+        <div className="gallery-grid">{gallery.map((image) => <figure className="gallery-item" key={image}><img src={`/images/aflish/${image}`} alt="" /></figure>)}</div>
+        <a className="outline-button" href="#our-gallery">See More Images</a>
+      </div>
+    </section>
+  );
+}
+
+function Donation() {
+  return (
+    <section className="donation-section" id="donation">
+      <div className="container">
+        <SectionTitle>Donate For Smile</SectionTitle>
+        <div className="donation-grid">{donationCauses.map(({ title, icon: Icon }) => <article className="donation-card" key={title}><Icon size={42} strokeWidth={1.6} /><h3>{title}</h3><a className="small-red-button" href="#donation">Donate Now <ArrowRight size={14} /></a></article>)}</div>
+        <a className="contact-cta" id="contact-us" href="#contact-us">Contact Us Now</a>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  const columns = [
+    ["About", "Home", "About Us", "Mission & Vision", "Our Management Body", "Our Team"],
+    ["Quick Links", "Achievements", "Certifications", "Yojnaye", "Press Release", "Our Gallery"],
+    ["Policies", "Terms & Conditions", "Refund & Return Policy", "Privacy Policy"],
+  ];
+
+  return (
+    <footer className="footer">
+      <div className="social-band"><div className="container"><h3>Follow Us On Social Media</h3><div className="social-icons">{socials.map(({ label, icon: Icon }) => <a href="#" aria-label={label} key={label}><Icon size={20} /></a>)}</div></div></div>
+      <div className="container footer-grid">
+        <div className="footer-logo"><img src={brand.logo} alt="Site Logo" /></div>
+        {columns.map(([title, ...links]) => <div className="footer-column" key={title}><h4>{title}</h4>{links.map((link) => <a href="#" key={link}>{link}</a>)}</div>)}
+        <div className="footer-column footer-contact">
+          <h4>Contact Details</h4>
+          {[[brand.phone, Phone], [brand.phone, BadgeCheck], [brand.email, Mail], [brand.address, MapPin]].map(([label, Icon], index) => <p key={`${label}-${index}`}><Icon size={17} />{label}</p>)}
+        </div>
+      </div>
+      <div className="footer-bottom"><p>Copyrights © 2026,  Rights Reserved by&nbsp; {brand.name}.|| Designed And Developed By <a href="http://www.winggosoft.com">Winggo Soft +91 9140 724426</a></p></div>
+    </footer>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <QuickLinks />
+        <About />
+        <Goals />
+        <PersonGrid id="our-management-body" title={<>Our Management <span>Body</span></>} people={management} button="See Full Management Body" />
+        <Gallery />
+        <PersonGrid id="our-team" title={<>Our Team <span>Member</span></>} people={[["Name", "(Member)"], ["Name", "(Member)"], ["Name", "(Member)"], ["Name", "(Member)"]]} button="See Full Member List" />
+        <Donation />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default App;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**************************************************************************
+
+*****************************************************************************
+
+import React from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+import "./styles.css";
+
+createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+********************************************************************
+********************************************************************
+
+@import url("https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --blue: #363680;
+  --red: #d12b2c;
+  --ink: #202020;
+  --muted: #626262;
+  --line: #ececf4;
+  --paper: #ffffff;
+  --soft: #f7f7fb;
+  --shadow: 0 6px 42px rgba(27, 85, 155, 0.18);
+  --container: 1180px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+button, input, select { font: inherit; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+.container { width: min(var(--container), calc(100% - 34px)); margin: 0 auto; }
+
+.site-header { position: relative; z-index: 10; background: #fff; box-shadow: 0 2px 15px rgba(16, 18, 26, 0.08); }
+.top-strip { color: #fff; background: linear-gradient(91deg, var(--blue) 0%, var(--red) 90%); }
+.top-strip-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center; min-height: 44px; }
+.social-row, .social-icons, .header-tools, .nav-inner, .nav-links, .phone-pill, .brand-mark, .header-button, .translate-box, .red-button, .small-red-button, .audit-link { display: flex; align-items: center; }
+.social-row, .social-icons { gap: 9px; }
+.social-row a, .social-icons a { display: grid; width: 28px; height: 28px; place-items: center; color: #fff; border: 1px solid rgba(255, 255, 255, 0.34); border-radius: 50%; }
+.ticker { display: flex; min-width: 0; gap: 16px; align-items: center; justify-content: center; white-space: nowrap; }
+.ticker strong { font-weight: 800; }
+.ticker span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.phone-pill { gap: 7px; font-weight: 700; }
+
+.brand-row { display: grid; grid-template-columns: minmax(260px, 1fr) auto auto; gap: 22px; align-items: center; padding: 18px 0; }
+.brand-mark { gap: 14px; min-width: 0; color: var(--blue); font-size: clamp(1.45rem, 2.8vw, 2.1rem); font-weight: 800; line-height: 1.15; }
+.brand-mark img { width: 82px; height: 82px; object-fit: contain; }
+.brand-mark span { overflow-wrap: anywhere; }
+.header-tools { gap: 10px; justify-content: flex-end; }
+.header-button, .red-button, .small-red-button, .donate-nav, .contact-cta, .outline-button { justify-content: center; border-radius: 30px; font-weight: 800; line-height: 1; }
+.header-button { gap: 8px; min-height: 42px; padding: 0 18px; color: #fff; background: var(--red); box-shadow: 0 4px 14px rgba(209, 43, 44, 0.2); }
+.header-button-dark { background: var(--blue); }
+.translate-box { gap: 8px; min-height: 42px; padding: 0 12px; color: var(--blue); font-weight: 800; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.translate-box select { max-width: 92px; color: var(--muted); background: #fff; border: 1px solid #d8d8e8; border-radius: 6px; padding: 5px 6px; }
+.mobile-toggle { display: none; width: 46px; height: 46px; color: #fff; background: var(--blue); border: 0; border-radius: 8px; }
+
+.main-nav { color: #fff; background: var(--blue); }
+.nav-inner { justify-content: space-between; gap: 16px; min-height: 54px; }
+.menu-label { display: none; font-weight: 800; }
+.nav-links { flex: 1; flex-wrap: wrap; gap: 0; }
+.nav-links a, .audit-link { min-height: 54px; padding: 0 10px; color: #fff; font-size: 0.9rem; font-weight: 700; }
+.nav-links a:hover, .audit-link:hover { background: rgba(255, 255, 255, 0.12); }
+.audit-link { position: relative; gap: 4px; }
+.audit-menu { position: absolute; top: 100%; left: 0; display: none; min-width: 190px; overflow: hidden; color: var(--ink); background: #fff; border-radius: 0 0 8px 8px; box-shadow: var(--shadow); }
+.audit-link:hover .audit-menu { display: grid; }
+.audit-menu a { min-height: auto; padding: 11px 14px; color: var(--ink); }
+.donate-nav, .contact-cta, .outline-button { display: inline-flex; align-items: center; }
+.donate-nav { flex: 0 0 auto; min-height: 40px; padding: 0 20px; color: #fff; background: var(--red); }
+
+.hero-slider { position: relative; min-height: 640px; overflow: hidden; color: #fff; background: #151733; }
+.hero-slide-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 700ms ease, transform 1500ms ease; }
+.hero-slide-image.active { opacity: 1; transform: scale(1); }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 11, 30, 0.78), rgba(15, 17, 40, 0.48) 58%, rgba(20, 20, 26, 0.2)); }
+.hero-content { position: relative; z-index: 1; display: grid; min-height: 640px; align-content: center; max-width: min(var(--container), calc(100% - 34px)); padding: 54px 0 92px; }
+.hero-content p { margin: 0; font-size: clamp(1.4rem, 3vw, 2.25rem); font-weight: 700; }
+.hero-content h1 { max-width: 840px; margin: 5px 0 18px; font-family: "Berkshire Swash", cursive; font-size: clamp(3rem, 7vw, 5.7rem); font-weight: 400; line-height: 1.08; }
+.hero-content span { display: block; max-width: 850px; color: rgba(255, 255, 255, 0.95); font-size: 1.06rem; }
+.slider-arrow { position: absolute; top: 50%; z-index: 2; display: grid; width: 48px; height: 48px; place-items: center; color: #fff; background: rgba(54, 54, 128, 0.78); border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 50%; transform: translateY(-50%); }
+.slider-prev { left: 22px; }
+.slider-next { right: 22px; }
+.slider-dots { position: absolute; right: 0; bottom: 28px; left: 0; z-index: 2; display: flex; gap: 8px; justify-content: center; }
+.slider-dots button { width: 11px; height: 11px; padding: 0; background: rgba(255, 255, 255, 0.62); border: 0; border-radius: 50%; }
+.slider-dots button.active { background: var(--red); }
+
+.quick-section, .about-section, .goals-section, .management-section, .gallery-section, .team-section, .donation-section { padding: 70px 0; }
+.section-title { margin: 0 0 34px; color: var(--blue); font-size: clamp(1.9rem, 4vw, 2.35rem); font-weight: 800; line-height: 1.25; text-align: center; }
+.section-title span { color: var(--red); }
+.section-title::after { display: block; width: 105px; height: 5px; margin: 12px auto 0; background: linear-gradient(90deg, var(--blue) 50%, var(--red) 50%); border-radius: 999px; content: ""; }
+.quick-section { margin-top: -42px; padding-top: 0; }
+.quick-grid { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.quick-card, .goal-card, .person-card, .donation-card { border-radius: 8px; box-shadow: var(--shadow); }
+.quick-card { display: grid; min-height: 168px; place-items: center; padding: 26px 16px; color: #fff; text-align: center; background: radial-gradient(at bottom left, var(--blue) 0%, var(--red) 100%); }
+.quick-card h3 { margin: 12px 0 0; font-size: 1.08rem; }
+
+.about-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr) 320px; gap: 34px; align-items: start; }
+.about-logo { display: grid; min-height: 250px; place-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+.about-logo img { width: 180px; height: 180px; object-fit: contain; }
+.about-copy h2, .yojnaye-panel h3, .goal-detail-panel h3 { margin: 0 0 14px; color: var(--blue); font-size: 1.9rem; font-weight: 800; }
+.about-copy p { margin: 0 0 12px; color: var(--muted); text-align: justify; }
+.red-button { display: inline-flex; gap: 10px; min-height: 46px; margin-top: 10px; padding: 0 24px; color: #fff; background: var(--red); }
+.red-button:hover, .small-red-button:hover, .donate-nav:hover, .contact-cta:hover { background: var(--blue); }
+.yojnaye-panel { padding: 24px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; }
+.yojnaye-panel ul, .goal-detail-panel ul { padding: 0; margin: 0; list-style: none; }
+.yojnaye-panel li { display: grid; grid-template-columns: auto 1fr; gap: 9px; align-items: start; padding: 8px 0; color: var(--red); font-weight: 700; }
+.yojnaye-panel svg { margin-top: 4px; color: var(--blue); }
+
+.goals-section, .gallery-section, .donation-section { background: #fbfbff; }
+.goal-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-bottom: 40px; }
+.goal-card { display: grid; min-height: 150px; place-items: center; padding: 20px 12px; color: #fff; text-align: center; background: radial-gradient(at bottom left, var(--blue) 0%, var(--red) 100%); }
+.goal-card h3 { margin: 10px 0 0; font-size: 1rem; line-height: 1.35; }
+.goal-detail-panel { padding: 30px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 36px rgba(32, 32, 64, 0.08); }
+.goal-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 34px; }
+.goal-details h4 { margin: 0 0 8px; color: var(--red); font-size: 1.06rem; }
+.goal-details li { position: relative; padding-left: 18px; color: var(--muted); }
+.goal-details li + li { margin-top: 8px; }
+.goal-details li::before { position: absolute; top: 0.75em; left: 0; width: 6px; height: 6px; background: var(--blue); border-radius: 50%; content: ""; }
+
+.management-grid, .team-grid, .donation-grid { display: grid; gap: 18px; }
+.management-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.person-card { min-height: 210px; padding: 24px 16px; text-align: center; background: #fff; border: 1px solid var(--line); }
+.person-avatar { display: grid; width: 74px; height: 74px; margin: 0 auto 15px; place-items: center; color: #fff; background: radial-gradient(at bottom left, var(--blue), var(--red)); border-radius: 50%; }
+.person-card h3 { margin: 0 0 5px; color: var(--blue); font-size: 1.1rem; font-weight: 800; }
+.person-card p { min-height: 40px; margin: 0 0 9px; color: var(--red); font-weight: 700; line-height: 1.4; }
+.person-card span { color: var(--muted); font-size: 0.78rem; font-weight: 700; }
+.outline-button { width: max-content; min-height: 44px; margin: 28px auto 0; padding: 0 24px; color: #fff; background: var(--blue); }
+.outline-button:hover { background: var(--red); }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.gallery-item { min-height: 220px; margin: 0; overflow: hidden; background: #ebedf5; border-radius: 8px; box-shadow: var(--shadow); }
+.gallery-item img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; transition: transform 220ms ease; }
+.gallery-item:hover img { transform: scale(1.04); }
+.team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.donation-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.donation-card { display: grid; min-height: 210px; align-content: center; justify-items: center; gap: 14px; padding: 24px 14px; color: #fff; text-align: center; background: radial-gradient(at bottom left, var(--blue) 0%, var(--red) 100%); }
+.donation-card h3 { min-height: 46px; margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.small-red-button { display: inline-flex; gap: 7px; min-height: 36px; padding: 0 14px; color: #fff; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.32); border-radius: 30px; font-size: 0.86rem; }
+.contact-cta { width: max-content; min-height: 48px; margin: 30px auto 0; padding: 0 30px; color: #fff; background: var(--red); }
+
+.social-band { padding: 28px 0; color: #fff; text-align: center; background: linear-gradient(91deg, var(--blue) 0%, var(--red) 90%); }
+.social-band h3 { margin: 0 0 14px; font-size: 1.1rem; }
+.social-band .social-icons { justify-content: center; }
+.footer { color: #fff; background: #121232; }
+.footer-grid { display: grid; grid-template-columns: 1fr repeat(4, minmax(150px, 0.8fr)); gap: 28px; padding: 50px 0; }
+.footer-logo img { width: 128px; height: 128px; object-fit: contain; background: #fff; border-radius: 8px; }
+.footer-column { display: grid; align-content: start; gap: 9px; }
+.footer-column h4 { margin: 0 0 8px; color: #fff; font-size: 1rem; }
+.footer-column a, .footer-column p { margin: 0; color: rgba(255, 255, 255, 0.82); }
+.footer-column a:hover { color: #fff; }
+.footer-contact p { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start; }
+.footer-contact svg { margin-top: 4px; color: #fff; }
+.footer-bottom { padding: 16px 18px; color: var(--ink); text-align: center; background: #fff; border-top: 1px solid var(--line); }
+.footer-bottom p { margin: 0; }
+.footer-bottom a { color: var(--blue); font-weight: 800; }
+
+@media (max-width: 1120px) {
+  .brand-row { grid-template-columns: minmax(240px, 1fr) auto; }
+  .header-tools { grid-column: 1 / -1; justify-content: flex-start; flex-wrap: wrap; }
+  .mobile-toggle { display: grid; place-items: center; }
+  .main-nav { display: none; }
+  .main-nav.open { display: block; }
+  .nav-inner, .nav-links { display: grid; align-items: stretch; }
+  .nav-inner { padding: 12px 0 16px; }
+  .menu-label { display: block; padding: 8px 0; }
+  .nav-links a, .audit-link { min-height: 42px; padding: 10px 0; }
+  .audit-menu { position: static; display: grid; margin-top: 8px; box-shadow: none; }
+  .donate-nav { width: max-content; }
+  .goal-grid, .management-grid, .donation-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-layout { grid-template-columns: 220px 1fr; }
+  .yojnaye-panel { grid-column: 1 / -1; }
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 780px) {
+  .top-strip-inner { grid-template-columns: 1fr; gap: 8px; padding: 10px 0; text-align: center; }
+  .social-row, .phone-pill { justify-content: center; }
+  .ticker { display: grid; gap: 2px; white-space: normal; }
+  .brand-row { grid-template-columns: 1fr auto; padding: 14px 0; }
+  .brand-mark { font-size: 1.18rem; }
+  .brand-mark img { width: 62px; height: 62px; }
+  .header-tools { display: none; }
+  .hero-slider, .hero-content { min-height: 540px; }
+  .hero-content { padding-right: 18px; padding-left: 18px; }
+  .slider-arrow { display: none; }
+  .quick-section, .about-section, .goals-section, .management-section, .gallery-section, .team-section, .donation-section { padding: 54px 0; }
+  .quick-section { margin-top: 0; }
+  .quick-grid, .goal-grid, .management-grid, .gallery-grid, .team-grid, .donation-grid, .goal-details, .about-layout, .footer-grid { grid-template-columns: 1fr; }
+  .about-logo { min-height: auto; padding: 24px; }
+  .goal-detail-panel { padding: 22px; }
+  .gallery-item, .gallery-item img { min-height: 235px; }
+  .footer-grid { padding: 38px 0; }
+}
