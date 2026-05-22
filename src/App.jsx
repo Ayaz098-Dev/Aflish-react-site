@@ -139,61 +139,61 @@ const goalDetails = [
   {
     name: "Mr. Ishhaque Naqvi (Chairman)",
     role: "Managing Director",
-    image: "public\\images\\aflish\\ishhaque-naqvi.jpeg",
+    image: "images/aflish/ishhaque-naqvi.jpeg",
   },
 
   {
    name: "Ms. Nuzhat Naqvi",
     role: "Director",
-    image: "public\\images\\aflish\\Nuzhat.jpeg",
+    image: "images/aflish/Nuzhat.jpeg",
   },
 
   {
     name: "Mr. Mohd Kaif",
     role: "Director",
-    image: "public\\images\\aflish\\Kaif.jpeg",
+    image: "images/aflish/Kaif.jpeg",
   },
 
   {
     name: "Mr. Md Danish",
     role: "(Delhi-Incharge)",
-    image: "public\\images\\aflish\\Danish.png",
+    image: "images/aflish/Danish.png",
   },
 
   {
     name: "Mr. Mohd Amir",
     role: "(Media In-Charge)",
-    image: "public\\images\\aflish\\Amir.png",
+    image: "images/aflish/Amir.png",
   },
 
   {
     name: "Ms. Aqsa", 
     role: "(Office Assistant)",
-    image: "public\\images\\aflish\\AQSA.png",
+    image: "images/aflish/AQSA.png",
   },
 
   {
     name: "Mr. Umair Ahmad Shamsi",
     role: "District Co-Ordinator (Rampur)",
-    image: "public\\images\\aflish\\Umair.png",
+    image: "images/aflish/Umair.png",
   },
 
   {
     name: "Mr. Mohd Faiz Khan", 
     role: "District Co-Ordinator (Bareilly)",
-    image: "public\\images\\aflish\\DSC_0604.JPG.jpeg",
+    image: "images/aflish/DSC_0604.JPG.jpeg",
   },
 
   {
     name: "Ms. Sneha", 
     role: "Office Management Officer",
-    image: "public\\images\\aflish\\IMG-20250504-WA0100.jpg.jpeg",
+    image: "images/aflish/IMG-20250504-WA0100.jpg.jpeg",
   },
 
   {
     name: "Mr. Mohd Gulzar", 
     role: "District Co-Ordinator (Moradabad)",
-    image: "public\\images\\aflish\\Gulzar.png",
+    image: "images/aflish/Gulzar.png",
   },
 ];
 
